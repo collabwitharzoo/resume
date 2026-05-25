@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>Syed Arzoo Karina — Founder's Office Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light only;
+    --ink: #1a1410;
+    --paper: #faf6ef;
+    --cream: #f3ebdc;
+    --tomato: #e8472c;
+    --mustard: #e8b923;
+    --olive: #4a5d23;
+    --plum: #5b2c4a;
+    --sky: #4a8ca8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: light only; }
+    html, body {
+      background: #faf6ef !important;
+      color: #1a1410 !important;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--paper) !important; }
+  body {
+    background: var(--paper) !important;
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* ====== MARQUEE ====== */
+  .marquee {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 10px 0;
+    overflow: hidden;
+    z-index: 100;
+    border-bottom: 2px solid var(--ink);
+  }
+  .marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .marquee-track span {
+    padding: 0 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .marquee-track span::after {
+    content: "✦"; color: var(--tomato);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh;
+    padding: 80px 6vw 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--tomato);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: "";
+    width: 32px; height: 1px;
+    background: var(--tomato);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 11vw, 180px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+  }
+  .hero h1 .italic {
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    color: var(--tomato);
+  }
+  .hero h1 .underline {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--mustard);
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2vw, 24px);
+    max-width: 720px;
+    margin-bottom: 48px;
+    opacity: 0.88;
+  }
+  .hero-sub em {
+    font-style: italic;
+    background: var(--mustard);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .hero-meta div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    background: var(--olive);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .sticker {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    border-radius: 100px;
+  }
+  .sticker-1 { top: 15%; right: 8%; background: var(--tomato); color: var(--paper); border-color: var(--tomato); transform: rotate(8deg); animation: bob 4s ease-in-out infinite; }
+  .sticker-2 { bottom: 25%; right: 15%; background: var(--mustard); transform: rotate(-5deg); animation: bob 5s ease-in-out infinite reverse; }
+  .sticker-3 { top: 30%; right: 22%; background: var(--olive); color: var(--paper); border-color: var(--olive); transform: rotate(-12deg); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+  }
+
+  /* ====== SECTION BASE ====== */
+  section { padding: 100px 6vw; position: relative; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 24px; height: 24px;
+    background: var(--tomato);
+    border-radius: 50%;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 60px;
+    max-width: 1000px;
+  }
+  .section-title em {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    color: var(--tomato);
+  }
+
+  /* ====== STATS BAR ====== */
+  .stats {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 6vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .stat .num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    color: var(--mustard);
+    margin-bottom: 8px;
+  }
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ====== WHY ME ====== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .why-card {
+    border: 2px solid var(--ink);
+    padding: 32px;
+    border-radius: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .why-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .why-card.span-7 { grid-column: span 7; background: #fde4d8; }
+  .why-card.span-5 { grid-column: span 5; background: var(--mustard); }
+  .why-card.span-4 { grid-column: span 4; background: #e8efd8; }
+  .why-card.span-8 { grid-column: span 8; background: #f0e4d0; }
+  .why-card.span-6 { grid-column: span 6; background: #e0ddf2; }
+
+  .why-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .why-card h3 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+  .why-card p { font-size: 16px; line-height: 1.6; opacity: 0.9; }
+  .why-card .number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  /* ====== TIMELINE ====== */
+  .timeline { max-width: 900px; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(26,20,16,0.15);
+    transition: padding 0.3s ease;
+  }
+  .timeline-item:hover { padding-left: 16px; }
+  .timeline-item:hover .timeline-year { color: var(--tomato); }
+
+  .timeline-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    padding-top: 4px;
+    transition: color 0.3s ease;
+  }
+  .timeline-content h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .timeline-content h4 em {
+    font-family: 'Instrument Serif', serif;
+    color: var(--tomato);
+  }
+  .timeline-content .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    color: var(--olive);
+  }
+  .timeline-content p { font-size: 17px; line-height: 1.6; max-width: 640px; opacity: 0.85; }
+  .timeline-content ul {
+    margin-top: 12px;
+    padding-left: 20px;
+    max-width: 640px;
+  }
+  .timeline-content ul li {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 6px;
+    opacity: 0.85;
+  }
+
+  /* ====== HIRING SECTION (light) ====== */
+  .hiring-section { background: #f0e4d0; color: var(--ink); }
+  .hiring-section .section-label::before { background: var(--plum); }
+  .hiring-section .section-title em { color: var(--plum); }
+
+  .hiring-intro {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.5;
+    max-width: 780px;
+    margin-bottom: 80px;
+    font-weight: 300;
+  }
+  .hiring-intro em { font-family: 'Instrument Serif', serif; color: var(--plum); }
+
+  .hiring-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 2px solid var(--ink);
+  }
+  .hiring-step {
+    padding: 40px 32px;
+    border-bottom: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    transition: background 0.3s ease;
+  }
+  .hiring-step:nth-child(2n) { border-right: none; }
+  .hiring-step:hover { background: rgba(91,44,74,0.08); }
+
+  .hiring-step .step-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 72px;
+    font-style: italic;
+    color: var(--plum);
+    line-height: 0.8;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .hiring-step h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hiring-step h4 em { font-family: 'Instrument Serif', serif; color: var(--plum); }
+  .hiring-step p { font-size: 16px; line-height: 1.55; opacity: 0.85; max-width: 460px; }
+
+  .hiring-quote {
+    margin-top: 80px;
+    padding: 40px 32px;
+    border-left: 3px solid var(--plum);
+    max-width: 720px;
+  }
+  .hiring-quote p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .hiring-quote p em { color: var(--plum); }
+  .hiring-quote .quote-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
+
+  /* ====== TOOLKIT ====== */
+  .toolkit-section { background: var(--cream); }
+  .toolkit-section .section-label::before { background: var(--olive); }
+  .toolkit-section .section-title em { color: var(--olive); }
+
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tool-pill {
+    border: 1.5px solid var(--ink);
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .tool-pill:hover {
+    background: var(--tomato);
+    border-color: var(--tomato);
+    color: var(--paper);
+    transform: translateY(-2px) rotate(-2deg);
+  }
+  .tool-pill.featured { background: var(--mustard); }
+  .tool-category { margin-bottom: 40px; }
+  .tool-category h5 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--olive);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  /* ====== DAY IN LIFE ====== */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .day-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .day-card:nth-child(odd) { transform: rotate(-1deg); }
+  .day-card:nth-child(even) { transform: rotate(1deg); }
+  .day-card .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .day-card h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .day-card p { font-size: 15px; line-height: 1.5; opacity: 0.8; }
+
+  /* ====== EDUCATION & EXTRA ====== */
+  .extras-section { background: var(--paper); }
+  .extras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+  }
+  .extras-block h4 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: var(--tomato);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .extras-block .extra-item { margin-bottom: 24px; }
+  .extras-block .extra-item h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .extras-block .extra-item .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+  .extras-block .extra-item p { font-size: 15px; line-height: 1.5; opacity: 0.85; }
+
+  /* ====== MANIFESTO ====== */
+  .manifesto {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 120px 6vw;
+    text-align: center;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .manifesto h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5.5vw, 72px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .manifesto h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    background: var(--mustard);
+    padding: 0 16px;
+    border-radius: 8px;
+    display: inline-block;
+    transform: rotate(-1deg);
+  }
+  .manifesto h2 em.alt {
+    background: var(--tomato);
+    color: var(--paper);
+    transform: rotate(1deg);
+  }
+
+  /* ====== CONTACT ====== */
+  .contact-section { padding: 100px 6vw 60px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+  .contact-left h3 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .contact-left h3 em {
+    font-family: 'Instrument Serif', serif;
+    color: var(--tomato);
+  }
+  .contact-list { list-style: none; }
+  .contact-list li {
+    border-bottom: 1px solid var(--ink);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: padding 0.25s ease;
+  }
+  .contact-list li:hover { padding-left: 12px; }
+  .contact-list a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+  }
+  .contact-list a:hover {
+    border-bottom-color: var(--tomato);
+    color: var(--tomato);
+  }
+
+  footer {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 30px 6vw;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  footer span { opacity: 0.7; }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 900px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .why-card.span-7, .why-card.span-5, .why-card.span-4, .why-card.span-8, .why-card.span-6 { grid-column: span 1; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .contact-grid, .extras-grid { grid-template-columns: 1fr; }
+    .hiring-grid { grid-template-columns: 1fr; }
+    .hiring-step { border-right: none; }
+    .sticker { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+  }
+
+  /* ====== REVEAL ====== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Currently in Founder's Office at Fountane Inc.</span>
+    <span>Hiring tech &amp; non-tech across functions</span>
+    <span>Brand · Content · Community · Hiring · Ops</span>
+    <span>4,887 LinkedIn followers · 500+ connections</span>
+    <span>Hyderabad based · open to remote</span>
+    <span>Currently in Founder's Office at Fountane Inc.</span>
+    <span>Hiring tech &amp; non-tech across functions</span>
+    <span>Brand · Content · Community · Hiring · Ops</span>
+    <span>4,887 LinkedIn followers · 500+ connections</span>
+    <span>Hyderabad based · open to remote</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sticker sticker-1">Open to opportunities ✦ 2026</div>
+  <div class="sticker sticker-2">Hiring + growth + community</div>
+  <div class="sticker sticker-3">3+ years in founder's office</div>
+
+  <div class="hero-tag">A Resume · But Make It Useful</div>
+
+  <h1 class="reveal">
+    Hi, I'm <span class="italic">Arzoo.</span><br>
+    I build <span class="underline">brands,</span><br>
+    <span class="italic">communities,</span> &amp; teams.
+  </h1>
+
+  <p class="hero-sub reveal">
+    I'm a <em>Founder's Office</em> generalist currently at <strong>Fountane Inc.</strong> — driving tech hiring, community-led growth, and brand building. Looking for my next founder's office seat where the brief is "figure it out, ship it, do it again."
+  </p>
+
+  <div class="hero-meta reveal">
+    <div><span class="dot"></span>Hyderabad, IN</div>
+    <div>↳ Hybrid / Remote / Relocate</div>
+    <div>↳ Founder's Office · Chief of Staff</div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">3+</div>
+    <div class="label">Years in Founder's Office</div>
+  </div>
+  <div class="stat">
+    <div class="num">4,887</div>
+    <div class="label">LinkedIn Followers Built</div>
+  </div>
+  <div class="stat">
+    <div class="num">500+</div>
+    <div class="label">People Served · Robin Hood Army</div>
+  </div>
+  <div class="stat">
+    <div class="num">68</div>
+    <div class="label">Verified Skills on LinkedIn</div>
+  </div>
+</div>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="section-label">01 — Why I'd Be Useful</div>
+  <h2 class="section-title">Six reasons I'd <em>actually help</em> your founder.</h2>
+
+  <div class="why-grid">
+    <div class="why-card span-7">
+      <span class="number">01 / Triple Threat</span>
+      <h3>I'm one of the rare hires who can run <em>hiring,</em> <em>community,</em> and <em>brand</em> — without dropping any of them.</h3>
+      <p>That's literally my current job at Fountane: tech hiring campaigns, community engagement, and helping the CEO build a stronger digital presence. Most founders need three people for this. You'd need one.</p>
+    </div>
+
+    <div class="why-card span-5">
+      <span class="number">02 / Full-stack Hiring</span>
+      <h3>I hire <em>tech</em> &amp; <em>non-tech.</em></h3>
+      <p>Engineers, designers, sales, ops — across functions. High-impact campaigns with strong results. I know what "good" looks like in roles I've never done myself.</p>
+    </div>
+
+    <div class="why-card span-4">
+      <span class="number">03 / Brand Eye</span>
+      <h3>I see <em>taste</em> as a strategy.</h3>
+      <p>Content Strategy + Creative Writing + 37 more skills. I know why some things feel premium.</p>
+    </div>
+
+    <div class="why-card span-8">
+      <span class="number">04 / Founder's Voice</span>
+      <h3>I've helped a CEO build a <em>stronger digital presence</em> from the inside.</h3>
+      <p>Writing in someone else's voice, ghost-strategising for their LinkedIn, pulling together hackathons and brand moments — I know how to amplify a founder without being loud myself. The output gets attention. I don't.</p>
+    </div>
+
+    <div class="why-card span-6">
+      <span class="number">05 / Community-Led</span>
+      <h3>I treat <em>community</em> like infrastructure, not a vibe.</h3>
+      <p>Events, engagement loops, hackathons, member growth. Communities only work when someone shows up every week — that's me.</p>
+    </div>
+
+    <div class="why-card span-6">
+      <span class="number">06 / Bias to Ship</span>
+      <h3>I move fast and <em>close loops.</em></h3>
+      <p>From CRM intern to Lead Recruiter to Founder's Office in 4 years. I don't wait for permission to figure things out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="story">
+  <div class="section-label">02 — Selected Work</div>
+  <h2 class="section-title">An <em>honest</em> tour of what I've built.</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-year">MAR 2023 — NOW</div>
+      <div class="timeline-content">
+        <h4>Community Associate <em>— Fountane Inc.</em></h4>
+        <div class="role">Founder's Office · Hyderabad · Hybrid · 3+ yrs</div>
+        <p>Wore <strong>multiple hats</strong> inside the founder's office — picked up whatever needed picking up, learned on the fly, shipped anyway. Most days touched all of these:</p>
+        <ul>
+          <li>End-to-end hiring across <strong>tech and non-tech</strong> — backend, frontend, design, sales, ops, you name it — and running high-impact hiring campaigns with strong results</li>
+          <li>Helping the CEO build a stronger digital presence — voice, content, strategy</li>
+          <li>Creating content <strong>for the company</strong> — social, brand, internal comms</li>
+          <li>Community engagement, hackathons, events, and client management</li>
+          <li>Whatever the founder threw my way — and I made it work</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">OCT 2021 — MAR 2023</div>
+      <div class="timeline-content">
+        <h4>Lead Recruiter <em>— SearchBourne Consulting</em></h4>
+        <div class="role">Full-time · Pune · 1 yr 6 mos</div>
+        <p>Sourced resumes across multiple channels, ran end-to-end recruitment cycles, and built relationships with both candidates and hiring managers. Got fluent in pipeline-building, screening at volume, and closing offers — the foundation for everything I do in hiring now.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">JUN 2021 — OCT 2021</div>
+      <div class="timeline-content">
+        <h4>Marketing Head <em>— Tutedude</em></h4>
+        <div class="role">Internship · 5 mos · Pune</div>
+        <p>Managed multiple team leads across sales and marketing — gave them targets, structure, and clarity. First real taste of running people, not just tasks.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">MAR — JUN 2021</div>
+      <div class="timeline-content">
+        <h4>Team Lead <em>— Tutedude</em></h4>
+        <div class="role">Internship · 4 mos · Pune</div>
+        <p>Managed teams of sales and marketing interns on a daily basis. Promoted from individual contributor to team lead in two months — the kind of jump that happens when you stop waiting to be told what to do.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">JAN — FEB 2021</div>
+      <div class="timeline-content">
+        <h4>Sales &amp; Marketing Intern <em>— Tutedude</em></h4>
+        <div class="role">Remote · 2 mos</div>
+        <p>Sold e-learning courses through outbound. Closed enough to get promoted to Team Lead the next month.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">DEC 2020 — MAR 2021</div>
+      <div class="timeline-content">
+        <h4>CRM Intern <em>— Multifit Wellness</em></h4>
+        <div class="role">Internship · 4 mos · Pune</div>
+        <p>Handled the customer database and integrated CRM with wearable tech. Got my first taste of the unglamorous-but-critical infrastructure that keeps a company running.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW I HIRE -->
+<section class="hiring-section" id="hiring">
+  <div class="section-label">03 — How I Hire</div>
+  <h2 class="section-title">Hiring is just <em>storytelling</em> with higher stakes.</h2>
+
+  <p class="hiring-intro">
+    I've hired across <em>tech and non-tech</em> — engineers, designers, sales, ops — both as a Lead Recruiter and inside a Founder's Office. Here's how I actually work — the steps I run without being asked:
+  </p>
+
+  <div class="hiring-grid">
+
+    <div class="hiring-step">
+      <span class="step-num">01</span>
+      <h4>Translate <em>vibes</em> into a real role.</h4>
+      <p>Founders usually know the human they want before they know the role. I turn "someone scrappy who gets us" into a job spec, scorecard, and target list.</p>
+    </div>
+
+    <div class="hiring-step">
+      <span class="step-num">02</span>
+      <h4>Source like a <em>creator,</em> not a recruiter.</h4>
+      <p>Cold DMs that don't feel cold. LinkedIn pings written like a friend would write them. Boolean searches when they help, real human research when they don't.</p>
+    </div>
+
+    <div class="hiring-step">
+      <span class="step-num">03</span>
+      <h4>Run a <em>tight pipeline.</em></h4>
+      <p>Hotlists, stages, follow-ups. No candidate slips through the cracks, no founder ever has to ask "where are we with that person?"</p>
+    </div>
+
+    <div class="hiring-step">
+      <span class="step-num">04</span>
+      <h4>Screen for <em>taste</em> and <em>signal.</em></h4>
+      <p>First-round filtering so the founder only meets people worth their time. I write up notes they can skim in 90 seconds.</p>
+    </div>
+
+    <div class="hiring-step">
+      <span class="step-num">05</span>
+      <h4>Sell the <em>story,</em> not the salary.</h4>
+      <p>I pitch the company the way a creator would — clearly, warmly, with what makes it different. Especially helpful for early-stage roles where the cap table is the comp.</p>
+    </div>
+
+    <div class="hiring-step">
+      <span class="step-num">06</span>
+      <h4>Close, onboard, and <em>stay close.</em></h4>
+      <p>From offer letter to first-week setup to a check-in at day 30. Hiring isn't done when someone signs — it's done when they're shipping.</p>
+    </div>
+
+  </div>
+
+  <div class="hiring-quote">
+    <p>"I'm not trying to fill seats. I'm trying to find people who'll make the founder say <em>'thank god we got them'</em> six months in."</p>
+    <div class="quote-source">— My actual hiring philosophy</div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="toolkit-section" id="toolkit">
+  <div class="section-label">04 — Operating System</div>
+  <h2 class="section-title">The <em>stack</em> I run on.</h2>
+
+  <div class="tool-category">
+    <h5>Hiring &amp; Recruitment</h5>
+    <div class="tools-grid">
+      <span class="tool-pill featured">LinkedIn Recruiter</span>
+      <span class="tool-pill featured">Recruit CRM</span>
+      <span class="tool-pill">Boolean Sourcing</span>
+      <span class="tool-pill">Hiring Campaigns</span>
+      <span class="tool-pill">Relationship Building</span>
+      <span class="tool-pill">Closing Calls</span>
+    </div>
+  </div>
+
+  <div class="tool-category">
+    <h5>Brand, Content &amp; Community</h5>
+    <div class="tools-grid">
+      <span class="tool-pill featured">Content Strategy</span>
+      <span class="tool-pill featured">Creative Writing</span>
+      <span class="tool-pill featured">Social Media</span>
+      <span class="tool-pill">Canva</span>
+      <span class="tool-pill">CapCut</span>
+      <span class="tool-pill">Paid Social Advertising</span>
+      <span class="tool-pill">Community Building</span>
+      <span class="tool-pill">Hackathons &amp; Events</span>
+    </div>
+  </div>
+
+  <div class="tool-category">
+    <h5>AI &amp; Workflows</h5>
+    <div class="tools-grid">
+      <span class="tool-pill featured">Claude</span>
+      <span class="tool-pill featured">ChatGPT</span>
+      <span class="tool-pill">AI Tools Workshop (Be10x)</span>
+      <span class="tool-pill">Prompt Engineering</span>
+      <span class="tool-pill">Workflow Automation</span>
+    </div>
+  </div>
+
+  <div class="tool-category">
+    <h5>Ops &amp; Comms</h5>
+    <div class="tools-grid">
+      <span class="tool-pill featured">Notion</span>
+      <span class="tool-pill featured">Slack</span>
+      <span class="tool-pill">Google Workspace</span>
+      <span class="tool-pill">Linear / Trello</span>
+      <span class="tool-pill">Calendly</span>
+    </div>
+  </div>
+
+  <div class="tool-category">
+    <h5>Soft skills I'd put on a hard-skills list</h5>
+    <div class="tools-grid">
+      <span class="tool-pill">Interpersonal Skills</span>
+      <span class="tool-pill">Strategic Thinking</span>
+      <span class="tool-pill">Vendor Wrangling</span>
+      <span class="tool-pill">Reading the Room</span>
+      <span class="tool-pill">Saying No Nicely</span>
+      <span class="tool-pill">Closing the Loop</span>
+    </div>
+  </div>
+</section>
+
+<!-- DAY IN LIFE -->
+<section id="day">
+  <div class="section-label">05 — Day In The Life</div>
+  <h2 class="section-title">If you hired me, an <em>average Tuesday</em> looks like this.</h2>
+
+  <div class="day-grid">
+    <div class="day-card">
+      <span class="time">08:30</span>
+      <h5>Inbox triage</h5>
+      <p>Sort the founder's inbox by what needs *them* vs. what needs *me*. Reply to the second pile.</p>
+    </div>
+    <div class="day-card">
+      <span class="time">10:00</span>
+      <h5>Stand-in on a call</h5>
+      <p>Take a vendor, candidate, or partner call so the founder doesn't have to. Recap in 5 bullets by lunch.</p>
+    </div>
+    <div class="day-card">
+      <span class="time">13:00</span>
+      <h5>Move hiring forward</h5>
+      <p>Source 5 candidates, send 3 warm DMs, screen 2 calls, push 1 offer toward "yes." The founder hears about it only when there's news.</p>
+    </div>
+    <div class="day-card">
+      <span class="time">15:00</span>
+      <h5>Brand &amp; community work</h5>
+      <p>Draft a founder LinkedIn post, plan a community event, or unblock a designer. One shipment per day, minimum.</p>
+    </div>
+    <div class="day-card">
+      <span class="time">17:00</span>
+      <h5>Async wrap-up</h5>
+      <p>A short Loom or written update — what moved, what's stuck, what I need from them tomorrow.</p>
+    </div>
+    <div class="day-card">
+      <span class="time">∞</span>
+      <h5>Eyes on the long game</h5>
+      <p>A running doc of patterns, ideas, and "we should test this" notes the founder doesn't have time to capture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + EXTRAS -->
+<section class="extras-section">
+  <div class="section-label">06 — Education &amp; Extras</div>
+  <h2 class="section-title">The <em>foundation</em> &amp; the <em>side quests.</em></h2>
+
+  <div class="extras-grid">
+
+    <div class="extras-block">
+      <h4>Education</h4>
+
+      <div class="extra-item">
+        <h5>PGDM, Human Resources Management</h5>
+        <div class="meta">MILE · Jun 2020 — Apr 2022</div>
+        <p>Member of Corporate Connect &amp; Placement Committee. Volunteered at Bharat Leadership Awards (2020, 2021), Carnival De Academia Goa, and the International Conference on Glocal Evaluation. Covid-19 Relief volunteer with Lexicon Cares.</p>
+      </div>
+
+      <div class="extra-item">
+        <h5>BBA, Human Resources Management</h5>
+        <div class="meta">G.S. College of Commerce, Nagpur · 2017 — 2020 · 80%</div>
+        <p>Brand Ambassador for Indra Dhanush Cluster of Colleges. Captain of the College Volleyball Team. Participated in Coca-Cola Youth Speak Forum.</p>
+      </div>
+
+      <div class="extra-item">
+        <h5>Certifications</h5>
+        <div class="meta">7 LinkedIn-verified</div>
+        <p>HR Management (LearnTube.ai), AI Tools Workshop (Be10x), and 5 more.</p>
+      </div>
+    </div>
+
+    <div class="extras-block">
+      <h4>Beyond the resume</h4>
+
+      <div class="extra-item">
+        <h5>Robin Hood Army — Zero Fund Organisation</h5>
+        <div class="meta">Volunteer · Nov 2020 — Present · 5+ yrs</div>
+        <p>Long-running volunteering work in the Health vertical. Helped serve <strong>500+ people</strong>. The kind of commitment that says more than any "values fit" interview ever could.</p>
+      </div>
+
+      <div class="extra-item">
+        <h5>4,887 LinkedIn followers · 500+ connections</h5>
+        <div class="meta">Personal Brand · Built Slowly · Built Real</div>
+        <p>Not a vanity stat — proof I know how to build an audience around hiring, brand, and community content. The same thing I'd do for your founder.</p>
+      </div>
+
+      <div class="extra-item">
+        <h5>HR + Hiring depth</h5>
+        <div class="meta">Education backs the experience</div>
+        <p>Both my BBA and PGDM are in Human Resources Management. So when I say "I do hiring," it's not a side hustle — it's where I trained.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <h2>
+    I'm not looking for a job description.<br>
+    I'm looking for a <em>problem</em>,<br>
+    a <em class="alt">founder</em>, and a <em>chance</em><br>
+    to be genuinely useful.
+  </h2>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="section-label">07 — Let's Talk</div>
+      <h3>Pick a <em>channel.</em><br>I reply <em>fast.</em></h3>
+    </div>
+
+    <ul class="contact-list">
+      <li>
+        <span>Email</span>
+        <a href="mailto:arzoo@fountane.com">arzoo@fountane.com ↗</a>
+      </li>
+      <li>
+        <span>LinkedIn</span>
+        <a href="https://www.linkedin.com/in/syed-arzoo-karina-926419171" target="_blank">/syed-arzoo-karina ↗</a>
+      </li>
+      <li>
+        <span>Location</span>
+        <a href="#">Hyderabad, Telangana ↗</a>
+      </li>
+      <li>
+        <span>Open To</span>
+        <a href="#">Founder's Office roles ↗</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>Built by Syed Arzoo Karina · 2026</span>
+  <span>Hyderabad ↔ Anywhere</span>
+  <span>This site is the resume</span>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), 150 + i * 180);
+    });
+  });
+</script>
+
+</body>
+</html>
