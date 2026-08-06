@@ -1,1 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>arzoo — content creator & UGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #17130F;
+    --coral: #FF4D5E;
+    --lime: #CFFF52;
+    --plum: #5B2A52;
+    --line: rgba(23,19,15,0.14);
+    --radius: 22px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--coral); color: var(--cream); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6vw;
+    background: rgba(250,246,239,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family:'Fraunces',serif; font-weight:900; font-size: 1.4rem; }
+  .nav-links { display:flex; gap: 28px; font-size: 0.9rem; }
+  .nav-links a { position: relative; padding-bottom: 2px; }
+  .nav-links a:focus-visible, .btn:focus-visible, .card:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .nav-links a::after {
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background: var(--coral);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after { width:100%; }
+  @media (max-width: 720px){ .nav-links { display:none; } }
+
+  /* HERO */
+  .hero {
+    padding: 9vw 6vw 4vw;
+    position: relative;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--plum);
+    margin-bottom: 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background: var(--coral); display:inline-block; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 6.2rem);
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .hero-sub {
+    margin-top: 26px;
+    max-width: 46ch;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: rgba(23,19,15,0.75);
+  }
+  .hero-ctas { margin-top: 40px; display:flex; gap: 16px; flex-wrap:wrap; }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--ink);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    display: inline-block;
+  }
+  .btn-solid { background: var(--ink); color: var(--cream); }
+  .btn-solid:hover { transform: translateY(-2px); background: var(--coral); border-color: var(--coral); color: var(--ink); }
+  .btn-outline:hover { transform: translateY(-2px); background: var(--ink); color: var(--cream); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-top: 6vw;
+  }
+  .marquee {
+    display: inline-block;
+    animation: scroll 26s linear infinite;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+  }
+  .marquee span { margin: 0 2.2rem; color: rgba(250,246,239,0.55); }
+  .marquee span.hi { color: var(--lime); }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  section { padding: 8vw 6vw; }
+  .section-head { display:flex; justify-content:space-between; align-items:flex-end; gap: 20px; margin-bottom: 3.5vw; flex-wrap: wrap; }
+  .section-head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+  .section-num { font-size: 0.85rem; color: rgba(23,19,15,0.5); }
+
+  /* ABOUT */
+  .about-grid {
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5vw;
+    align-items: start;
+  }
+  .about-grid p { font-size: 1.15rem; line-height: 1.65; color: rgba(23,19,15,0.82); }
+  .about-grid p + p { margin-top: 1.2em; }
+  .stat-block { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat {
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .stat b { font-family:'Fraunces',serif; font-size: 2rem; display:block; }
+  .stat span { font-size: 0.85rem; color: rgba(23,19,15,0.65); }
+  @media (max-width: 860px){ .about-grid { grid-template-columns: 1fr; } }
+
+  /* REEL SHOWCASE */
+  .reel-strip {
+    display:flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+  }
+  .reel-strip::-webkit-scrollbar { height: 6px; }
+  .reel-strip::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 10px; }
+  .card {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    width: 232px;
+    height: 412px;
+    border-radius: 28px;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: var(--cream);
+    transition: transform 0.3s ease;
+  }
+  .card:hover { transform: translateY(-10px) rotate(-1deg); }
+  .card .tag {
+    position: absolute; top: 18px; left: 18px;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    background: var(--lime); color: var(--ink); padding: 5px 10px; border-radius: 100px;
+  }
+  .card h3 { font-size: 1.5rem; margin-bottom: 6px; color: var(--cream); }
+  .card p { font-size: 0.85rem; color: rgba(250,246,239,0.7); }
+  .card.c1 { background: linear-gradient(160deg, #6B2D5C, #3a1733); }
+  .card.c2 { background: linear-gradient(160deg, #FF4D5E, #a02333); }
+  .card.c3 { background: linear-gradient(160deg, #2c2620, #17130F); }
+  .card.c4 { background: linear-gradient(160deg, #4d5b2d, #232a13); }
+  .card.c5 { background: linear-gradient(160deg, #2d4d5b, #142530); }
+
+  /* BRANDS */
+  .brand-row {
+    display:flex; flex-wrap:wrap; gap: 14px;
+  }
+  .brand-pill {
+    border: 1.5px solid var(--ink);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+  .brand-pill:nth-child(odd) { background: var(--ink); color: var(--cream); }
+
+  /* SERVICES */
+  .service-list { border-top: 1.5px solid var(--ink); }
+  .service-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 32px 0; border-bottom: 1.5px solid var(--ink);
+    gap: 20px; flex-wrap: wrap;
+  }
+  .service-row h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .service-row span { color: rgba(23,19,15,0.6); max-width: 34ch; font-size: 0.95rem; }
+
+  /* CTA / FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 9vw 6vw 5vw;
+    border-radius: 40px 40px 0 0;
+  }
+  footer h2 { font-size: clamp(2.4rem, 7vw, 5rem); color: var(--cream); max-width: 16ch; }
+  footer h2 em { color: var(--lime); font-style: italic; }
+  .footer-links { margin-top: 5vw; display:flex; justify-content:space-between; flex-wrap:wrap; gap: 30px; font-size: 0.9rem; }
+  .footer-links a { border-bottom: 1px solid rgba(250,246,239,0.3); padding-bottom: 3px; }
+  .footer-links a:hover { border-color: var(--lime); color: var(--lime); }
+  .foot-note { margin-top: 60px; font-size: 0.8rem; color: rgba(250,246,239,0.45); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">arzoo ✦</div>
+  <div class="nav-links">
+    <a href="#work">work</a>
+    <a href="#about">about</a>
+    <a href="#services">services</a>
+    <a href="#contact">say hi</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">based in hyderabad · open for collabs</div>
+  <h1>i make content<br>that stops the <em>scroll.</em></h1>
+  <p class="hero-sub">ugc creator and content strategist working with beauty, lifestyle and fashion brands. i turn products into stories people actually want to watch.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn btn-solid">let's collab</a>
+    <a href="#work" class="btn btn-outline">see the work</a>
+  </div>
+</header>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <span class="hi">ugc</span><span>beauty</span><span class="hi">fashion</span><span>lifestyle</span><span class="hi">personal branding</span><span>storytelling</span>
+    <span class="hi">ugc</span><span>beauty</span><span class="hi">fashion</span><span>lifestyle</span><span class="hi">personal branding</span><span>storytelling</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-head">
+    <h2>the short version</h2>
+    <div class="section-num">01 / about</div>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>i'm arzoo, a content creator who got scouted into a founder's office job straight off instagram. that pretty much sums up how i work, put good content out into the world and doors open.</p>
+      <p>these days i split my time between building brand and hiring content for a startup, and shooting ugc for beauty, fashion and lifestyle brands. i know what makes someone stop scrolling because i study the feed every single day.</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat"><b>10+</b><span>brand campaigns shot</span></div>
+      <div class="stat"><b>3</b><span>content pillars i run daily</span></div>
+      <div class="stat"><b>1</b><span>job landed via dm</span></div>
+      <div class="stat"><b>∞</b><span>hooks in my notes app</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <h2>recent drops</h2>
+    <div class="section-num">02 / work — <a href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" style="border-bottom:1px solid var(--ink);">see it live on instagram</a></div>
+  </div>
+  <div class="reel-strip">
+    <a class="card c1" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">ugc · beauty</span><h3>percol</h3><p>"my 2 coffee personalities" — voiceover led brand story</p></a>
+    <a class="card c2" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">ugc · wellness</span><h3>sanfe</h3><p>effervescent tablets & tan removal campaign</p></a>
+    <a class="card c3" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">ugc · skincare</span><h3>neutriderm</h3><p>routine style storytelling for a derm brand</p></a>
+    <a class="card c4" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">ugc · lifestyle</span><h3>zwik</h3><p>wardrobe cleaning, made genuinely fun to watch</p></a>
+    <a class="card c5" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">store visit</span><h3>shoepark</h3><p>gen z coded retail reel, pre approved hooks</p></a>
+    <a class="card c1" href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener" tabindex="0"><span class="tag">ugc · tech</span><h3>dyson</h3><p>product story shot for a premium tech drop</p></a>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>brands i've worked with</h2>
+    <div class="section-num">03 / clients</div>
+  </div>
+  <div class="brand-row">
+    <div class="brand-pill">Percol</div>
+    <div class="brand-pill">Sanfe</div>
+    <div class="brand-pill">Neutriderm</div>
+    <div class="brand-pill">Zwik</div>
+    <div class="brand-pill">TECNO Mobile</div>
+    <div class="brand-pill">Shoepark</div>
+    <div class="brand-pill">Mercy Classix</div>
+    <div class="brand-pill">Dyson</div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <h2>how i can help</h2>
+    <div class="section-num">04 / services</div>
+  </div>
+  <div class="service-list">
+    <div class="service-row">
+      <h3>ugc content</h3>
+      <span>scroll stopping, phone shot videos that sell without feeling like an ad</span>
+    </div>
+    <div class="service-row">
+      <h3>store visit reels</h3>
+      <span>on location content with hooks that actually match how people talk</span>
+    </div>
+    <div class="service-row">
+      <h3>personal brand strategy</h3>
+      <span>content pillars, posting cadence and a voice people remember</span>
+    </div>
+    <div class="service-row">
+      <h3>linkedin content</h3>
+      <span>chill, conversational posts that build an audience, not just impressions</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>got a brand?<br>let's make <em>something good.</em></h2>
+  <div class="footer-links">
+    <a href="mailto:hello@collabwitharzoo.com">hello@collabwitharzoo.com</a>
+    <a href="https://www.instagram.com/felicity_fliss" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener">linkedin</a>
+    <a href="/resume/">view resume site</a>
+  </div>
+  <div class="foot-note">hyderabad, india · replies within 24 hrs, usually faster</div>
+</footer>
+
+</body>
+</html>
 
